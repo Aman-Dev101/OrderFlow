@@ -1,4 +1,5 @@
 # OrderFlow
+![CI](https://github.com/Aman-Dev101/OrderFlow/actions/workflows/ci.yml/badge.svg)
 
 Real-time, event-driven order management platform built with React, Node.js, PostgreSQL, Redis and Kafka.
 
