@@ -16,3 +16,19 @@ CREATE TABLE IF NOT EXISTS menu_items (
   is_available BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id),
+  status VARCHAR(30) NOT NULL DEFAULT 'placed'
+    CHECK (status IN ('placed', 'preparing', 'out_for_delivery', 'delivered', 'cancelled')),
+  total NUMERIC(10,2) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  menu_item_id INT NOT NULL REFERENCES menu_items(id),
+  quantity INT NOT NULL CHECK (quantity > 0),
+  unit_price NUMERIC(10,2) NOT NULL
+);

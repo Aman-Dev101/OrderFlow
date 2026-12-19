@@ -51,3 +51,5 @@ npm run db:init
 | GET | /menu | Public (cached in Redis) |
 | POST / PUT / DELETE | /menu | Admin only |
 Login and register are rate limited to 5 requests per minute per IP (Redis).
+| POST | /orders | Logged-in user (publishes `order_placed` to Kafka) |
+| GET | /orders/my | Logged-in user |

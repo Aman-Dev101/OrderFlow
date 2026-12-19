@@ -22,6 +22,9 @@ export const env = {
     host: process.env.REDIS_HOST || "127.0.0.1",
     port: Number(process.env.REDIS_PORT) || 6379,
   },
+    kafka: {
+    broker: process.env.KAFKA_BROKER || "localhost:9092",
+  },
 };
 
 if (!env.jwt.secret) {
