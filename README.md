@@ -33,3 +33,18 @@ npm run dev
 ```
 
 Health check: `GET http://localhost:4000/health`
+
+### Setup database
+
+```bash
+cd api
+npm run db:init
+```
+
+### Auth endpoints
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | /auth/register | Public |
+| POST | /auth/login | Public |
+| GET | /auth/me | Logged-in user |
