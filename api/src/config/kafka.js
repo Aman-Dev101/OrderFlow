@@ -4,6 +4,18 @@ import { env } from "./env.js";
 const kafka = new Kafka({
   clientId: "orderflow-api",
   brokers: [env.kafka.broker],
+  ssl: env.kafka.ssl
+    ? env.kafka.ca
+      ? { ca: [env.kafka.ca.replace(/\\n/g, "\n")] }
+      : true
+    : false,
+  sasl: env.kafka.username
+    ? {
+        mechanism: env.kafka.mechanism,
+        username: env.kafka.username,
+        password: env.kafka.password,
+      }
+    : undefined,
   logLevel: logLevel.WARN,
 });
 

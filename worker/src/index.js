@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 const broker = process.env.KAFKA_BROKER || "localhost:9092";
-const port = Number(process.env.WORKER_PORT) || 5000;
+const port = Number(process.env.PORT || process.env.WORKER_PORT) || 5000;
 const jwtSecret = process.env.JWT_SECRET;
 
 if (!jwtSecret) {
@@ -19,7 +19,10 @@ if (!jwtSecret) {
 }
 
 // ---------- Live connection (Socket.IO) ----------
-const httpServer = http.createServer();
+const httpServer = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("worker ok");
+});
 const io = new Server(httpServer, {
   cors: { origin: process.env.CLIENT_URL || "http://localhost:5173" },
 });
@@ -55,6 +58,19 @@ httpServer.listen(port, () => {
 const kafka = new Kafka({
   clientId: "orderflow-worker",
   brokers: [broker],
+  ssl:
+    process.env.KAFKA_SSL === "true"
+      ? process.env.KAFKA_CA
+        ? { ca: [process.env.KAFKA_CA.replace(/\\n/g, "\n")] }
+        : true
+      : false,
+  sasl: process.env.KAFKA_USERNAME
+    ? {
+        mechanism: process.env.KAFKA_SASL_MECHANISM || "scram-sha-512",
+        username: process.env.KAFKA_USERNAME,
+        password: process.env.KAFKA_PASSWORD,
+      }
+    : undefined,
   logLevel: logLevel.WARN,
 });
 
