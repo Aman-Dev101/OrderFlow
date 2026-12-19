@@ -1,20 +1,51 @@
 {
  
   "name": "orderflow-worker",
+ 
   "version": "1.0.0",
+ 
   "type": "module",
+ 
   "main": "src/index.js",
+ 
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+ 
+   
+  "dev": "node --watch src/index.js",
+ 
+   
+  "start": "node src/index.js"
+ 
   },
-
+ 
   "keywords": [],
+ 
   "author": "",
+ 
   "license": "ISC",
+ 
   "description": "",
+ 
   "dependencies": {
-    "dotenv": "^18.0.10",
-    "kafkajs": "^2.2.4"
+ 
+   
+  "dotenv": "^18.0.10",
+ 
+   
+  "jsonwebtoken": "^9.0.3",
+ 
+   
+  "kafkajs": "^2.2.4",
+ 
+   
+  "socket.io": "^4.8.4"
+ 
+  },
+ 
+  "devDependencies": {
+ 
+   
+  "socket.io-client": "^4.8.4"
+ 
   }
 }
