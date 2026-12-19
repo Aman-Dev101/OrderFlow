@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "main": "src/server.js",
- "scripts": {
-  "dev": "node --watch src/server.js",
-  "start": "node src/server.js",
-  "db:init": "node src/db/init.js"
-},
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:init": "node src/db/init.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -19,6 +19,7 @@
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
+    "redis": "^6.4.0",
     "zod": "^4.6.7"
   }
 }

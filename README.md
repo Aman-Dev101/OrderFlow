@@ -48,3 +48,5 @@ npm run db:init
 | POST | /auth/register | Public |
 | POST | /auth/login | Public |
 | GET | /auth/me | Logged-in user |
+| GET | /menu | Public (cached in Redis) |
+| POST / PUT / DELETE | /menu | Admin only |

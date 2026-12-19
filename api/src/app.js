@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import healthRouter from "./routes/health.js";
 import authRouter from "./routes/auth.js";
+import menuRouter from "./routes/menu.js";
 
 const app = express();
 
@@ -10,7 +11,7 @@ app.use(express.json());
 
 app.use("/health", healthRouter);
 app.use("/auth", authRouter);
-
+app.use("/menu", menuRouter);
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
