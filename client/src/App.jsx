@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import Orders from "./pages/Orders";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
 
@@ -17,6 +18,14 @@ export default function App() {
         element={
           <Protected>
             <Home />
+          </Protected>
+        }
+      />
+            <Route
+        path="/orders"
+        element={
+          <Protected>
+            <Orders />
           </Protected>
         }
       />

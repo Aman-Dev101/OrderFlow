@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../AuthContext";
+import { Link } from "react-router-dom";
 import { api } from "../api";
 
 export default function Home() {
@@ -71,6 +72,9 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex items-center justify-between p-4">
           <h1 className="text-xl font-bold text-orange-600">OrderFlow</h1>
           <div className="flex items-center gap-3 text-sm">
+           <Link to="/orders" className="text-orange-600 font-medium">
+              My orders
+            </Link>
             <span className="text-gray-600">
               {user.name} ({user.role})
             </span>
