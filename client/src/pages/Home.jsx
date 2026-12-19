@@ -72,6 +72,11 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex items-center justify-between p-4">
           <h1 className="text-xl font-bold text-orange-600">OrderFlow</h1>
           <div className="flex items-center gap-3 text-sm">
+                        {user.role === "admin" && (
+              <Link to="/admin" className="text-orange-600 font-medium">
+                Admin
+              </Link>
+            )}
            <Link to="/orders" className="text-orange-600 font-medium">
               My orders
             </Link>

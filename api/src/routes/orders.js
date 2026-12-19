@@ -92,8 +92,11 @@ router.post("/", authenticate, async (req, res, next) => {
 router.get("/my", authenticate, async (req, res, next) => {
   try {
     const { rows } = await pool.query(
-      `SELECT id, status, total::float AS total, created_at
-       FROM orders WHERE user_id = $1 ORDER BY created_at DESC`,
+            `SELECT o.id, o.user_id, u.name AS customer, o.status,
+              o.total::float AS total, o.created_at
+       FROM orders o
+       JOIN users u ON u.id = o.user_id
+       ORDER BY o.created_at DESC`
       [req.user.id]
     );
     res.json({ orders: rows });
