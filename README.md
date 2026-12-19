@@ -23,3 +23,13 @@ docker compose up -d
 ```
 
 This starts PostgreSQL (port 5432) and Redis (port 6379).
+
+### Run the API
+
+```bash
+cd api
+npm install
+npm run dev
+```
+
+Health check: `GET http://localhost:4000/health`
