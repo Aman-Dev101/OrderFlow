@@ -4,6 +4,8 @@ import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { pool } from "../config/db.js";
 import { env } from "../config/env.js";
+import { rateLimit } from "../middleware/rateLimit.js";
+const authLimiter = rateLimit({ name: "auth", max: 5, windowSeconds: 60 });
 import { authenticate, requireRole } from "../middleware/auth.js";
 
 const router = Router();
@@ -33,7 +35,7 @@ const validationError = (res, error) =>
     })),
   });
 
-router.post("/register", async (req, res, next) => {
+router.post("/register",  authLimiter,async (req, res, next) => {
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) return validationError(res, parsed.error);
 
@@ -57,7 +59,7 @@ router.post("/register", async (req, res, next) => {
   }
 });
 
-router.post("/login", async (req, res, next) => {
+router.post("/login",authLimiter, async (req, res, next) => {
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) return validationError(res, parsed.error);
 

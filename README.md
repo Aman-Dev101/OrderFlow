@@ -50,3 +50,4 @@ npm run db:init
 | GET | /auth/me | Logged-in user |
 | GET | /menu | Public (cached in Redis) |
 | POST / PUT / DELETE | /menu | Admin only |
+Login and register are rate limited to 5 requests per minute per IP (Redis).
