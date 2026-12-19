@@ -58,6 +58,9 @@ httpServer.listen(port, () => {
 const kafka = new Kafka({
   clientId: "orderflow-worker",
   brokers: [broker],
+    connectionTimeout: 10000,
+  authenticationTimeout: 10000,
+  requestTimeout: 30000,
   ssl:
     process.env.KAFKA_SSL === "true"
       ? process.env.KAFKA_CA
