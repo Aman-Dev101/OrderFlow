@@ -12,4 +12,14 @@ Real-time, event-driven order management platform built with React, Node.js, Pos
 React, Node.js, Express, PostgreSQL, Redis, Kafka, Docker, Render
 
 ## Getting Started
-Coming soon.
+
+Prerequisites: Docker Desktop, Node.js 20+
+
+```bash
+git clone https://github.com/YOURUSERNAME/OrderFlow.git
+cd OrderFlow
+cp .env.example .env
+docker compose up -d
+```
+
+This starts PostgreSQL (port 5432) and Redis (port 6379).
