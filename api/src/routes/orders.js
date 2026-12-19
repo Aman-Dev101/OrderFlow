@@ -2,7 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { pool } from "../config/db.js";
 import { publishEvent } from "../config/kafka.js";
-import { authenticate } from "../middleware/auth.js";
+import { authenticate, requireRole } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -97,6 +97,60 @@ router.get("/my", authenticate, async (req, res, next) => {
       [req.user.id]
     );
     res.json({ orders: rows });
+  } catch (err) {
+    next(err);
+  }
+});
+const statusSchema = z.object({
+  status: z.enum(["placed", "preparing", "out_for_delivery", "delivered", "cancelled"]),
+});
+
+// Admin: see all orders
+router.get("/all", authenticate, requireRole("admin"), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT id, user_id, status, total::float AS total, created_at
+       FROM orders ORDER BY created_at DESC`
+    );
+    res.json({ orders: rows });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Admin: change an order's status
+router.patch("/:id/status", authenticate, requireRole("admin"), async (req, res, next) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: "Invalid id" });
+
+  const parsed = statusSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res
+      .status(400)
+      .json({ error: "Validation failed", details: parsed.error.issues });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `UPDATE orders SET status = $1 WHERE id = $2
+       RETURNING id, user_id, status, total::float AS total`,
+      [parsed.data.status, id]
+    );
+    if (!rows[0]) return res.status(404).json({ error: "Order not found" });
+    const order = rows[0];
+
+    try {
+      await publishEvent("order-events", order.id, {
+        type: "order_status_changed",
+        orderId: order.id,
+        userId: order.user_id,
+        status: order.status,
+      });
+    } catch (err) {
+      console.error("Kafka publish failed:", err.message);
+    }
+
+    res.json({ order: { id: order.id, status: order.status, total: order.total } });
   } catch (err) {
     next(err);
   }

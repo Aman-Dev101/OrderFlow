@@ -68,7 +68,7 @@ const start = async () => {
   await consumer.run({
     eachMessage: async ({ message }) => {
       const event = JSON.parse(message.value.toString());
-      console.log("Received event:", event.type, "| order:", event.orderId);
+      console.log("Received event:", event.type, "| order:", event.orderId, "| user:", event.userId);
 
       if (event.type === "order_placed") {
         // Tell the customer who placed it
@@ -81,6 +81,13 @@ const start = async () => {
         io.to("admins").emit("new_order", {
           orderId: event.orderId,
           total: event.total,
+        });
+      }
+
+      if (event.type === "order_status_changed") {
+        io.to(`user:${event.userId}`).emit("order_update", {
+          orderId: event.orderId,
+          status: event.status,
         });
       }
     },
