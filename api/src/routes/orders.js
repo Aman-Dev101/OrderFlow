@@ -18,6 +18,10 @@ const orderSchema = z.object({
     .max(50),
 });
 
+const statusSchema = z.object({
+  status: z.enum(["placed", "preparing", "out_for_delivery", "delivered", "cancelled"]),
+});
+
 // Place an order (logged-in users)
 router.post("/", authenticate, async (req, res, next) => {
   const parsed = orderSchema.safeParse(req.body);
@@ -92,11 +96,8 @@ router.post("/", authenticate, async (req, res, next) => {
 router.get("/my", authenticate, async (req, res, next) => {
   try {
     const { rows } = await pool.query(
-            `SELECT o.id, o.user_id, u.name AS customer, o.status,
-              o.total::float AS total, o.created_at
-       FROM orders o
-       JOIN users u ON u.id = o.user_id
-       ORDER BY o.created_at DESC`
+      `SELECT id, status, total::float AS total, created_at
+       FROM orders WHERE user_id = $1 ORDER BY created_at DESC`,
       [req.user.id]
     );
     res.json({ orders: rows });
@@ -104,16 +105,16 @@ router.get("/my", authenticate, async (req, res, next) => {
     next(err);
   }
 });
-const statusSchema = z.object({
-  status: z.enum(["placed", "preparing", "out_for_delivery", "delivered", "cancelled"]),
-});
 
 // Admin: see all orders
 router.get("/all", authenticate, requireRole("admin"), async (req, res, next) => {
   try {
     const { rows } = await pool.query(
-      `SELECT id, user_id, status, total::float AS total, created_at
-       FROM orders ORDER BY created_at DESC`
+      `SELECT o.id, o.user_id, u.name AS customer, o.status,
+              o.total::float AS total, o.created_at
+       FROM orders o
+       JOIN users u ON u.id = o.user_id
+       ORDER BY o.created_at DESC`
     );
     res.json({ orders: rows });
   } catch (err) {
